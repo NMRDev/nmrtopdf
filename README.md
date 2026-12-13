@@ -1,2 +1,7 @@
 # nmrtopdf
-A series of scripts for embedding NMR spectra into PDF documents
+Python3 scripts for embedding NMR spectra into PDF documents
+
+
+## Embedding into typesetting documents (Typst & Latex)
+### Embedding into Typst
+
