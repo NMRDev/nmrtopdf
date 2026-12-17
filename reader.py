@@ -1,3 +1,20 @@
+# reader.py - Read NMR data from JPEG pictures inside a PDF file.
+# Copyright (C) 2026  Emmanuel Olufayo <olufayo.emmanuel@ufpe.br>
+# Copyright (C) 2026  Armando Navarro-Vázquez <armando.navarro@ufpe.br>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published
+# by the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
 """
 Step 12c: NMR PDF reader. Reads EVERY picture of the PDF that holds a spectrum,
 also PDFs saved by step10a (it uses the newest version of each picture).
