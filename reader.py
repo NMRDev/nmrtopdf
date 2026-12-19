@@ -405,7 +405,8 @@ class DropWindow(QtWidgets.QWidget):
         super().__init__()
         self.setWindowTitle("NMR PDF reader")
         self.setAcceptDrops(True)
-        self.setWindowFlag(QtCore.Qt.WindowStaysOnTopHint, True)
+        # use qt tool flag to do not block dialogs
+        self.setWindowFlag(Qt.WindowType.Tool, True)
         self.resize(520, 700)
         self.page_pic = []
         self.source_doc = None
@@ -603,14 +604,22 @@ class DropWindow(QtWidgets.QWidget):
         except Exception as ex:
             self.status.setText("Append failed: %s" % ex)
 
+    def closeEvent(self, event):
+        event.accept()
+        del sys._nmr_pdf_window
+        super().closeEvent(event)
 
-old = getattr(sys, "_nmr_pdf_window", None)
-if old is not None:
-    try:
-        old.close()
-    except Exception:
-        pass
-win = DropWindow()
-sys._nmr_pdf_window = win       # keep a reference, so the window does not disappear
-win.show()
-print("The NMR PDF reader window is open. Drop a PDF on it.")
+def main():
+    _miss= object()
+    win = getattr(sys, "_nmr_pdf_window", _miss)
+    if win is not _miss:
+        win.show()
+        print("PDF reader script already loaded. Brining it to front")
+    else:
+        win = DropWindow()
+        win.show()
+        sys._nmr_pdf_window = win  # keep the window alive so we can have a singleton
+        print("Window is open. Click your spectrum page in MNova, then press a button.")
+
+if __name__ == "__main__":
+    main()

@@ -225,7 +225,8 @@ class EmbedWindow(QWidget):
         self.temp_docs = set()          # documents made by this window
         self.target_dir = getattr(sys, '_nmr_target_dir', OUT_FOLDER)
         self.setWindowTitle("NMR embed: one picture = one spectrum")
-        self.setWindowFlag(Qt.WindowStaysOnTopHint, True)
+        #use qt tool flag to do not block dialogs
+        self.setWindowFlag(Qt.WindowType.Tool, True)
         self.resize(460, 320)
         lay = QVBoxLayout(self)
         self.info = QLabel("Click your spectrum page in MNova, then press a button.")
@@ -349,12 +350,22 @@ class EmbedWindow(QWidget):
         self.say(msg)
         return out
 
+    def closeEvent(self, event):
+        event.accept()
+        del sys._nmr_embed_window
+        super().closeEvent(event)
 
-try:
-    sys._nmr_embed_window.close()
-except Exception:
-    pass
-win = EmbedWindow()
-win.show()
-sys._nmr_embed_window = win      # keep the window alive
-print("Window is open. Click your spectrum page in MNova, then press a button.")
+def main():
+    _miss= object()
+    win = getattr(sys, "_nmr_embed_window", _miss)
+    if win is not _miss:
+        win.show()
+        print("Embed script already loaded. Brining it to front")
+    else:
+        win = EmbedWindow()
+        win.show()
+        sys._nmr_embed_window = win  # keep the window alive so we can have a singleton
+        print("Window is open. Click your spectrum page in MNova, then press a button.")
+
+if __name__ == "__main__":
+    main()

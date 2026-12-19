@@ -496,7 +496,8 @@ class InjectWindow(QWidget):
         self.images = []
         self.links = {}              # object number -> (payload bytes, label, page number)
         self.setWindowTitle("NMR PDF injector: put spectra into pictures of a PDF")
-        self.setWindowFlag(Qt.WindowStaysOnTopHint, True)
+        # use qt tool flag to do not block dialogs
+        self.setWindowFlag(Qt.WindowType.Tool, True)
         self.resize(560, 560)
         lay = QVBoxLayout(self)
         t1 = QLabel("Step 1. Choose the PDF.")
@@ -679,12 +680,17 @@ class InjectWindow(QWidget):
             traceback.print_exc()
             self.say("ERROR: %s" % e)
 
+def main():
+    _miss= object()
+    win = getattr(sys, "_nmr_inject_window", _miss)
+    if win is not _miss:
+        win.show()
+        print("Inject script already loaded. Brining it to front")
+    else:
+        win = InjectWindow()
+        win.show()
+        sys._nmr_inject_window = win  # keep the window alive so we can have a singleton
+        print("Window is open. Click your spectrum page in MNova, then press a button.")
 
-try:
-    sys._nmr_inject_window.close()
-except Exception:
-    pass
-win = InjectWindow()
-win.show()
-sys._nmr_inject_window = win
-print("Window is open.")
+if __name__ == "__main__":
+    main()
