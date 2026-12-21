@@ -1,0 +1,3 @@
+#Qt python bindings
+PySide6~=6.5.0
+

@@ -406,7 +406,7 @@ class DropWindow(QtWidgets.QWidget):
         self.setWindowTitle("NMR PDF reader")
         self.setAcceptDrops(True)
         # use qt tool flag to do not block dialogs
-        self.setWindowFlag(Qt.WindowType.Tool, True)
+        self.setWindowFlag(QtCore.Qt.WindowType.Tool, True)
         self.resize(520, 700)
         self.page_pic = []
         self.source_doc = None
