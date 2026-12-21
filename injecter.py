@@ -685,6 +685,8 @@ def main():
     win = getattr(sys, "_nmr_inject_window", _miss)
     if win is not _miss:
         win.show()
+        win.raise_()
+        win.activateWindow()
         print("Inject script already loaded. Brining it to front")
     else:
         win = InjectWindow()

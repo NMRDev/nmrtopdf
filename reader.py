@@ -613,7 +613,11 @@ def main():
     _miss= object()
     win = getattr(sys, "_nmr_pdf_window", _miss)
     if win is not _miss:
+        print(win)
         win.show()
+        #bring it to the front and activate
+        win.raise_()
+        win.activateWindow()
         print("PDF reader script already loaded. Brining it to front")
     else:
         win = DropWindow()

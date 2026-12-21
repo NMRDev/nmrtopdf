@@ -360,6 +360,8 @@ def main():
     win = getattr(sys, "_nmr_embed_window", _miss)
     if win is not _miss:
         win.show()
+        win.raise_()
+        win.activateWindow()
         print("Embed script already loaded. Brining it to front")
     else:
         win = EmbedWindow()
